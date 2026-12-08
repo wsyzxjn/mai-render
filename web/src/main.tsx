@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { Clapperboard, Disc3, Download, Film, Music2, RotateCcw } from "lucide-react";
+import { Clapperboard, Disc3, Download, ExternalLink, Film, Music2, RotateCcw } from "lucide-react";
 import {
   Card,
   CardAction,
@@ -18,7 +18,7 @@ import {
   EmptyTitle,
 } from "./components/ui/empty";
 import { Progress } from "./components/ui/progress";
-import { Button } from "./components/ui/button";
+import { Button, buttonVariants } from "./components/ui/button";
 import { Sources } from "./Sources";
 import {
   Settings,
@@ -84,13 +84,25 @@ function App() {
             MaiRender · 舞萌谱面视频导出
           </h1>
         </div>
-        <span className="inline-flex shrink-0 items-center gap-2 rounded-full bg-secondary px-2.5 py-1.5 text-xs font-medium text-secondary-foreground sm:text-sm">
-          <span
-            aria-hidden="true"
-            className={`size-1.5 rounded-full ${status.phase === "error" ? "bg-destructive" : canStart || status.phase === "done" ? "bg-success" : "bg-primary"}`}
-          />
-          {phaseName[status.phase]}
-        </span>
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="inline-flex shrink-0 items-center gap-2 rounded-full bg-secondary px-2.5 py-1.5 text-xs font-medium text-secondary-foreground sm:text-sm">
+            <span
+              aria-hidden="true"
+              className={`size-1.5 rounded-full ${status.phase === "error" ? "bg-destructive" : canStart || status.phase === "done" ? "bg-success" : "bg-primary"}`}
+            />
+            {phaseName[status.phase]}
+          </span>
+          <a
+            className={buttonVariants({ variant: "ghost", size: "sm" })}
+            href="https://github.com/wsyzxjn/mai-render"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub 仓库（在新标签页打开）"
+          >
+            GitHub
+            <ExternalLink aria-hidden="true" />
+          </a>
+        </div>
       </header>
       <div className="export-layout">
         <div className="min-w-0 [grid-area:sources]" inert={locked}>
