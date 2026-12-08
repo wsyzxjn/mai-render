@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>MaiRender · 舞萌谱面视频导出</title>
+  <link rel="stylesheet" href="ui/app.css">
+</head>
+<body>
+  <div id="root"></div>
+  <script>
+    window.unityBuild = {
+      dataUrl: "Build/public.data.unityweb",
+      frameworkUrl: "Build/public.framework.js.unityweb",
+      codeUrl: "Build/public.wasm.unityweb",
+      companyName: "sega-interactive",
+      productName: "Sinmai",
+      productVersion: "1.0"
+    };
+  </script>
+  <script id="unity-loader" src="Build/public.loader.js?v=c613eb50da8042ab853fd57b9d6f325f"></script>
+  <script type="module" src="ui/app.js"></script>
+</body>
+</html>

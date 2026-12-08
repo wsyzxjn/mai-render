@@ -1,0 +1,10 @@
+/.vscode/
+.DS_Store
+.pnpm-store/
+.env
+.env.*
+*.pem
+*.key
+/web/node_modules/
+/web/dist/
+/web/.pnpm-store/
